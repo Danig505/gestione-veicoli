@@ -8,16 +8,16 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import java.time.LocalDateTime;
 
-@Entity // Diventa la tabella SQL "ingressoofficina"
+@Entity
 public class IngressoOfficina extends PanacheEntity {
 
-    @ManyToOne // Molti ingressi possono riferirsi allo stesso Veicolo (relazione N:1)
-    @JoinColumn(name = "veicolo_id", nullable = false) // Crea la chiave esterna "veicolo_id" nel DB
+    @ManyToOne
+    @JoinColumn(name = "veicolo_id", nullable = false)
     public Veicolo veicolo;
 
     public LocalDateTime dataIngresso;
 
-    @Enumerated(EnumType.STRING) // Salva lo stato come testo ("ARRIVATO") invece che come numero (0)
+    @Enumerated(EnumType.STRING)
     public StatoLavorazione stato;
 
     public LocalDateTime dataInizioLavorazione;
